@@ -1,0 +1,5 @@
+<body style="margin:0;background:#fff"><canvas id=c></canvas><script type=module>
+import {drawBg} from './bgArt.mjs'; import {BG_IDS} from './bgs.mjs';
+const W=320,H=202,cols=8,rows=Math.ceil(BG_IDS.length/cols);const c=document.getElementById('c');c.width=W*cols;c.height=H*rows;const g=c.getContext('2d');
+let errs=[];BG_IDS.forEach((id,i)=>{const t=document.createElement('canvas');t.width=W;t.height=H;try{drawBg(t.getContext('2d'),W,H,id)}catch(e){errs.push(id+':'+e.message)}g.drawImage(t,(i%cols)*W,Math.floor(i/cols)*H)});window.ERR=errs;window.DONE=1;
+</script>
